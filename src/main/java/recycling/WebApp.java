@@ -15,6 +15,8 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class WebApp {
+    private static final String DASHBOARD_CSS = BrowserPage.resource("dashboard.css");
+
     private final PickupStore store = new CsvPickupStore();
     private final String formToken = UUID.randomUUID().toString();
     private final Path file;
@@ -57,6 +59,12 @@ public final class WebApp {
                     Map<String, String> query = decode(exchange.getRequestURI().getRawQuery());
                     show(exchange, store.loadAll(file), query.get("stop"),
                             "1".equals(query.get("saved")) ? "Pickup saved." : "", 200);
+                } else if (method.equals("GET") && path.equals("/dashboard.css")) {
+                    send(exchange, 200, "text/css", DASHBOARD_CSS);
+                } else if (method.equals("GET") && path.equals("/route-log.csv")) {
+                    String log = Files.readString(file, StandardCharsets.UTF_8);
+                    exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=route-log.csv");
+                    send(exchange, 200, "text/csv", log);
                 } else if (method.equals("POST") && path.equals("/pickups")) {
                     record(exchange);
                 } else {
