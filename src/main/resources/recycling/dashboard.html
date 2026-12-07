@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Route Operations · EcoCollect</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#pickup-form">Skip to pickup form</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#top" class="brand"><span aria-hidden="true">♻</span>EcoCollect</a>
+      <nav aria-label="Dashboard">
+        <a href="#routes">Routes</a>
+        <a href="#pickups">Pickups</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="export" href="/route-log.csv">Export route log</a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <p class="route-date"><span aria-hidden="true"></span><time datetime="%s">%s</time></p>
+        <h1 id="hero-heading">Daily Route Operations</h1>
+        <p class="hero-detail">%s · Route %s</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>Route stops</dt><dd>%d</dd></div>
+        <div><dt>Expected load</dt><dd>%s kg</dd></div>
+        <div><dt>Sorting rate</dt><dd>%s%%</dd></div>
+      </dl>
+    </section>
+
+    <section id="pickups" class="panel pickup" aria-labelledby="pickup-heading">
+      <header class="pickup-heading">
+        <div>
+          <h2 id="pickup-heading">Record a pickup</h2>
+          <p>%s · Household %s</p>
+        </div>
+        <p class="pill">%s points</p>
+      </header>
+      <form id="pickup-form" method="post" action="/pickups" tabindex="-1" aria-labelledby="pickup-heading">
+        <input type="hidden" name="token" value="%s">
+        <input type="hidden" name="stop" value="%s">
+        <input type="hidden" name="pickupId" value="%s">
+        <div><label for="material">Material</label><select id="material" name="material" required>%s</select></div>
+        <div><label for="weight">Weight (kg)</label><input id="weight" name="weight" inputmode="decimal"
+          type="number" placeholder="0.00" min="0.01" max="1000" step="0.01" required></div>
+        <div><label for="sorting">Sorting</label><select id="sorting" name="sorting">
+          <option value="sorted">Sorted</option><option value="residual">Residual</option></select></div>
+        <button type="submit">Save pickup</button>
+      </form>
+      <p id="pickup-status" class="feedback" role="%s">%s</p>
+    </section>
+
+    <section id="routes" aria-labelledby="routes-heading">
+      <div class="section-heading"><h2 id="routes-heading">Route stops</h2><span class="count">%d</span></div>
+      <div class="panel table-panel table-scroll" tabindex="0" role="region" aria-labelledby="routes-heading">
+        <table aria-labelledby="routes-heading">
+          <thead><tr><th scope="col">Stop</th><th scope="col">Household</th>
+            <th scope="col" class="numeric">Expected load</th><th scope="col">Pickup form</th></tr></thead>
+          <tbody>%s</tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="activity">
+      <section class="panel" aria-labelledby="history-title">
+        <h2 id="history-title">Pickup history</h2>
+        <p class="subtitle">%s</p>
+        %s
+      </section>
+      <section id="reports" class="panel" aria-labelledby="report-title">
+        <h2 id="report-title">Monthly report</h2>
+        <p class="subtitle">%s</p>
+        <dl class="report-totals">
+          <div><dt>Collected</dt><dd>%s kg</dd></div>
+          <div><dt>Sorted</dt><dd>%s kg</dd></div>
+        </dl>
+        <h3>Top recyclers</h3>
+        %s
+      </section>
+    </div>
+  </main>
+</body>
+</html>
